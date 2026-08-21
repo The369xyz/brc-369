@@ -1,0 +1,19 @@
+{
+  "mode": "separate-attributes",
+  "dependencies": {
+    "ordjs": "",
+    "imageRenderer": "",
+    "handler": "",
+    "assets": []
+  },
+  "tree": {
+    "upperRoot": null,
+    "main": "",
+    "settings": "",
+    "nftHtmlParent": "",
+    "activeConfig": "",
+    "attributeParents": {},
+    "activeAttributes": {},
+    "itemHtml": {}
+  }
+}

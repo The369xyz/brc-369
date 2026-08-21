@@ -1,0 +1,6 @@
+node_modules/
+examples/minimal-regtest/deployment.local.json
+examples/minimal-regtest/build/*
+!examples/minimal-regtest/build/.gitkeep
+.DS_Store
+Thumbs.db

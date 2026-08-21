@@ -1,0 +1,33 @@
+{
+  "network": "regtest",
+  "ord_server": "http://127.0.0.1:8080",
+  "collection": {
+    "name": "BRC-369 Regtest Demo",
+    "mode": "separate-attributes",
+    "supply": 2
+  },
+  "ids": {
+    "background": "",
+    "body": "",
+    "eyesBlue": "",
+    "eyesGreen": "",
+    "hat": "",
+    "unrevealed": "",
+    "ordjs": "",
+    "imageRenderer": "",
+    "handler": "",
+    "main": "",
+    "settings": "",
+    "nftHtmlParent": "",
+    "configV1": "",
+    "configV2Unrevealed": "",
+    "configV3Revealed": "",
+    "item1AttributesParent": "",
+    "item2AttributesParent": "",
+    "item1StateV1": "",
+    "item2StateV1": "",
+    "item1Html": "",
+    "item2Html": "",
+    "item1StateV2": ""
+  }
+}
