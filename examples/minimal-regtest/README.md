@@ -1,6 +1,6 @@
 # Minimal BRC-369 Regtest example
 
-Official BRC-369 website: [www.the369.xyz](https://www.the369.xyz)
+Official BRC-369 website: [brc.the369.xyz](https://brc.the369.xyz)
 
 
 This is the fastest complete path from source files to a working mutable BRC-369 collection.

@@ -1,6 +1,6 @@
 # BRC-369 Developer Helper
 
-Official BRC-369 website: [www.the369.xyz](https://www.the369.xyz)
+Official BRC-369 website: [brc.the369.xyz](https://brc.the369.xyz)
 
 
 `tools/brc369.mjs` is a local build and validation assistant for the two-item Regtest example in [`examples/minimal-regtest/`](../examples/minimal-regtest/README.md).

@@ -1,5 +1,12 @@
 # Changelog
 
+## Maintenance on main — 2026-12-05 (no new protocol release)
+
+- Clarified Bitcoin Ordinals protocol identity and official documentation links.
+- Added the explanatory FAQ and dated AkuAku public-index evidence.
+- Separated current checkout integrity from historical release checksum comparison.
+- Retained protocol version 1.0.0, runtime code, original release manifest and historical tag.
+
 ## 1.0.0 — Initial public release
 
 - Published the BRC-369 v1.0 protocol specification.

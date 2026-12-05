@@ -1,6 +1,6 @@
 # BRC-369 documentation
 
-Official website: [www.the369.xyz](https://www.the369.xyz)
+Official website: [brc.the369.xyz](https://brc.the369.xyz)
 
 ## Recommended reading order
 
@@ -15,7 +15,9 @@ Official website: [www.the369.xyz](https://www.the369.xyz)
 9. [Ordinals notes](08-ordinals-notes.md) — underlying Ordinals features and official references.
 10. [From idea to collection](09-from-idea-to-collection.md) — a practical developer decision path.
 11. [Freezing and finalization](10-freezing-and-finalization.md) — permanently close Config, item-state, collection-item or topology authority branches.
-    For the normative rules, read the repository-level [Specification](../SPECIFICATION.md).
+12. [Frequently asked questions](11-faq.md) — protocol identity, state, authority and AkuAku.
+
+For the normative rules, read the repository-level [Specification](../SPECIFICATION.md).
 
 ## Developer tooling
 

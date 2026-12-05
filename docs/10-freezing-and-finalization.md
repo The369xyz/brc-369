@@ -1,6 +1,6 @@
 # Freezing and finalization
 
-Official website: [www.the369.xyz](https://www.the369.xyz)
+Official website: [brc.the369.xyz](https://brc.the369.xyz)
 
 ![Freezing and finalization](../assets/diagrams/10-freezing-and-finalization.svg)
 

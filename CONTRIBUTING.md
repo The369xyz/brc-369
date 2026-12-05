@@ -1,6 +1,6 @@
 # Contributing
 
-Official project website: [www.the369.xyz](https://www.the369.xyz)
+Official project website: [brc.the369.xyz](https://brc.the369.xyz)
 
 
 BRC-369 is an open protocol specification with a reference implementation. Contributions must clearly distinguish between:

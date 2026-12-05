@@ -1,6 +1,6 @@
 # BRC-369 reference starter
 
-Official BRC-369 website: [www.the369.xyz](https://www.the369.xyz)
+Official BRC-369 website: [brc.the369.xyz](https://brc.the369.xyz)
 
 
 This folder contains the clean, minimum reference runtime for a new collection. It is not the AkuAku source and it is not the only valid BRC-369 implementation.

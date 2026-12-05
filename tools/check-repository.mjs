@@ -8,6 +8,8 @@ import { createHash } from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
+const releaseManifestMode = process.argv.includes("--release-manifest");
+const manifestName = releaseManifestMode ? "SHA256SUMS.txt" : "WORKTREE-SHA256SUMS.txt";
 
 async function walk(dir) {
   const result = [];
@@ -23,33 +25,57 @@ async function walk(dir) {
 const files = await walk(root);
 
 async function verifyChecksumManifest() {
-  const manifestPath = path.join(root, "SHA256SUMS.txt");
+  const manifestPath = path.join(root, manifestName);
   let manifest;
   try { manifest = await fs.readFile(manifestPath, "utf8"); }
   catch (error) {
-    errors.push(`SHA256SUMS.txt: cannot read checksum manifest: ${error.message}`);
+    errors.push(`${manifestName}: cannot read checksum manifest: ${error.message}`);
     return;
   }
 
+  const listed = new Set();
   for (const [index, rawLine] of manifest.split(/\r?\n/).entries()) {
     const line = rawLine.trim();
     if (!line) continue;
     const match = line.match(/^([0-9a-f]{64})\s+(.+)$/i);
     if (!match) {
-      errors.push(`SHA256SUMS.txt:${index + 1}: malformed checksum entry`);
+      errors.push(`${manifestName}:${index + 1}: malformed checksum entry`);
       continue;
     }
 
     const expected = match[1].toLowerCase();
     const relative = match[2].replace(/^\.\//, "");
     const target = path.resolve(root, relative);
+    const normalized = path.relative(root, target).split(path.sep).join("/");
+    if (normalized !== relative || normalized.startsWith("../") || normalized === ".." ||
+        path.isAbsolute(normalized) || relative === manifestName || listed.has(relative)) {
+      errors.push(`${manifestName}: invalid or duplicate path ${relative}`);
+      continue;
+    }
+    listed.add(relative);
 
     try {
       const data = await fs.readFile(target);
       const actual = createHash("sha256").update(data).digest("hex");
       if (actual !== expected) errors.push(`${relative}: SHA-256 mismatch`);
     } catch {
-      errors.push(`SHA256SUMS.txt: missing listed file ${relative}`);
+      errors.push(`${manifestName}: missing listed file ${relative}`);
+    }
+  }
+  if (!listed.size) errors.push(`${manifestName}: empty manifest`);
+  if (!releaseManifestMode) {
+    if (!listed.has("SHA256SUMS.txt")) errors.push(`${manifestName}: historical manifest is not covered`);
+    // When run in a checkout, ensure every tracked path (except this manifest)
+    // is represented. Source archives can still be checked without Git.
+    const gitRoot = spawnSync("git", ["rev-parse", "--show-toplevel"], { cwd: root, encoding: "utf8" });
+    if (gitRoot.status === 0 && path.resolve(gitRoot.stdout.trim()) === root) {
+      const result = spawnSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" });
+      if (result.status !== 0) errors.push("Cannot enumerate tracked files");
+      else {
+        for (const relative of result.stdout.split("\0").filter(Boolean)) {
+          if (relative !== manifestName && !listed.has(relative)) errors.push(`${manifestName}: unlisted tracked file ${relative}`);
+        }
+      }
     }
   }
 }
@@ -122,4 +148,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Repository check passed (${files.length} files checked).`);
+console.log(`Repository check passed (${files.length} files checked; exact bytes against ${manifestName}).`);

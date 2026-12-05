@@ -11,6 +11,7 @@
     "example:validate-files": "node tools/brc369.mjs validate-files",
     "example:validate-tree": "node tools/brc369.mjs validate-tree",
     "check": "node tools/check-repository.mjs",
+    "check:release-manifest": "node tools/check-repository.mjs --release-manifest",
     "example:help": "node tools/brc369.mjs help",
     "example:reset": "node tools/brc369.mjs reset",
     "test:runtime": "node tests/runtime-smoke.mjs",
@@ -20,5 +21,5 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "homepage": "https://www.the369.xyz"
+  "homepage": "https://brc.the369.xyz"
 }

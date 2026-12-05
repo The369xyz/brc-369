@@ -8,13 +8,23 @@
 
 **Official BRC-369 website:** [brc.the369.xyz](https://brc.the369.xyz)
 
-**The369:** [www.the369.xyz](https://www.the369.xyz)
+**Publisher:** The369 · **Public protocol repository:** [The369xyz/brc-369](https://github.com/The369xyz/brc-369)
+
+**Live reference implementation:** [AkuAku](https://the369.xyz/) · [Inscription map and evidence](examples/akuaku/README.md)
 
 BRC-369 uses Ordinals parent/child relationships as a collection tree and an append-only state system. An immutable Main inscription resolves the latest on-chain Config and item state, loads developer-defined code and produces the final NFT output.
 
 <p align="center">
   <img src="assets/diagrams/01-core-tree.svg" alt="BRC-369 core tree">
 </p>
+
+## Bitcoin (BTC) Ordinals protocol identity
+
+This BRC-369 is The369's open application-layer architecture for dynamic and upgradeable collections using native Bitcoin Ordinals parent/child provenance and recursive inscription content. It does not introduce a token, a separate blockchain, or a change to Bitcoin consensus. Existing inscriptions remain immutable; an implementation resolves newer state by appending children to the controlling parent.
+
+This is distinct from the unrelated [BSV BRC-369 keyed-content and conditional-key-release specification](https://github.com/bsv-blockchain/BRCs/blob/master/peer-to-peer/0369.md).
+
+Read the [v1.0 specification](SPECIFICATION.md), [FAQ](docs/11-faq.md) and [official documentation](https://brc.the369.xyz/). The [dated AkuAku observation](examples/akuaku/evidence/2026-12-05.json) documents the publisher's scoped public Ordinals index checks, not independent conformance certification.
 
 ## Why use BRC-369?
 
@@ -94,6 +104,8 @@ npm run example:validate-tree
 npm run example:reset -- --yes
 npm run check
 npm test
+# Historical release manifest comparison (differences expected on updated main):
+npm run check:release-manifest
 ```
 
 The helper never broadcasts transactions or controls a wallet. It records IDs, builds template files and validates the generated deployment. Read the complete [developer-helper manual](tools/README.md).
@@ -116,4 +128,4 @@ Marketplace integration is outside the protocol. For an existing parent-based co
 
 ## Status and license
 
-BRC-369 v1.0.0 is the initial public specification and reference implementation by **The369**. AkuAku is included as the first live implementation example. The repository is available under the [MIT License](LICENSE). See [TESTING.md](TESTING.md) for regression and deployment-validation guidance.
+BRC-369 v1.0.0 is the initial public specification and reference implementation by **The369**. AkuAku is included as the first live implementation example. The repository is available under the [MIT License](LICENSE). See [TESTING.md](TESTING.md) for regression and deployment-validation guidance. The v1.0.0 tag remains the historical release; editorial and development-tooling maintenance on `main` does not change the protocol version. See [checkout integrity](WORKTREE-INTEGRITY.md).

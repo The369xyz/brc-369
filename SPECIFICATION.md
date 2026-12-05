@@ -1,6 +1,6 @@
 # BRC-369 Specification v1.0
 
-**Published by The369 · Official website:** [www.the369.xyz](https://www.the369.xyz)
+**Published by The369 · Official website:** [brc.the369.xyz](https://brc.the369.xyz)
 
 ## 1. Scope
 

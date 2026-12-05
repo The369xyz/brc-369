@@ -1,6 +1,6 @@
 # Security
 
-Official project website: [www.the369.xyz](https://www.the369.xyz)
+Official project website: [brc.the369.xyz](https://brc.the369.xyz)
 
 Main is immutable after inscription. Test all code, dependency IDs and tree indexes before deployment.
 

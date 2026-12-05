@@ -31,3 +31,8 @@ npm run example:validate-files
 ```
 
 `npm test` verifies repository integrity and runs the self-contained runtime smoke suite for child pagination, separate attributes, shared attributes, reveal behavior and the full Main bootstrap path.
+
+
+## Development checkout integrity
+
+The maintained checkout uses `WORKTREE-SHA256SUMS.txt` for exact current file hashes. The historical v1.0.0 `SHA256SUMS.txt` is retained unchanged. See [WORKTREE-INTEGRITY.md](WORKTREE-INTEGRITY.md) for the distinction and the known historical byte differences. A passing development check is not an original-release or on-chain conformance certificate.
